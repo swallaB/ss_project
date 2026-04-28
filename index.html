@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Cloud Backup and Recovery System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Working Demonstration</p>
+        <h1>Secure Cloud Backup and Recovery System</h1>
+        <p class="hero-text">
+          This version actually encrypts a real file in the browser, creates a secure cloud backup,
+          keeps version history, verifies integrity with SHA-256 hashes, and restores a clean copy
+          after compromise.
+        </p>
+        <div class="hero-actions">
+          <button id="loadSampleBtn" class="primary-btn">Load Sample File</button>
+          <label class="file-picker secondary-btn">
+            <input id="fileInput" type="file">
+            <span>Choose Real File</span>
+          </label>
+          <button id="guidedDemoBtn" class="secondary-btn">Run Guided Demo</button>
+          <button id="resetBtn" class="secondary-btn">Reset</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="vault-graphic">
+          <div class="vault-door"></div>
+          <div class="vault-ring"></div>
+          <div class="vault-lock"></div>
+        </div>
+        <div class="hero-badges">
+          <span>Real AES Encryption</span>
+          <span>Cloud Versioning</span>
+          <span>Integrity Recovery</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel architecture-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Protection Pipeline</p>
+            <h2>Live System Flow</h2>
+          </div>
+          <p class="panel-note">The highlighted stage moves as each real operation runs.</p>
+        </div>
+        <div id="architectureFlow" class="architecture-flow"></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="panel stat-card">
+          <p class="panel-kicker">Endpoint File</p>
+          <div class="stat-value" id="endpointStatus">Waiting</div>
+          <p class="stat-label">Current state of the working copy on the client side</p>
+        </article>
+        <article class="panel stat-card">
+          <p class="panel-kicker">Cloud Vault</p>
+          <div class="stat-value" id="vaultStatus">Empty</div>
+          <p class="stat-label">Encrypted versions stored in the backup vault</p>
+        </article>
+        <article class="panel stat-card">
+          <p class="panel-kicker">Integrity</p>
+          <div class="stat-value" id="integrityStatus">Unchecked</div>
+          <p class="stat-label">Hash comparison across the latest stored version</p>
+        </article>
+        <article class="panel stat-card">
+          <p class="panel-kicker">Recovery</p>
+          <div class="stat-value" id="recoveryStatus">Idle</div>
+          <p class="stat-label">Latest clean version available for restoration</p>
+        </article>
+      </section>
+
+      <section class="workspace-grid top-grid">
+        <article class="panel control-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Operator Console</p>
+              <h2>Backup Controls</h2>
+            </div>
+          </div>
+
+          <label class="input-group">
+            <span>Backup passphrase</span>
+            <input id="passphraseInput" type="password" value="ResilientVault2026!" autocomplete="off">
+          </label>
+
+          <div class="control-actions">
+            <button id="backupBtn" class="primary-btn">Encrypt and Backup</button>
+            <button id="ransomwareBtn" class="danger-btn">Simulate Ransomware on Endpoint</button>
+            <button id="tamperCloudBtn" class="secondary-btn">Tamper Latest Cloud Version</button>
+            <button id="verifyBtn" class="secondary-btn">Verify Cloud Integrity</button>
+            <button id="recoverBtn" class="primary-btn">Recover Clean Version</button>
+            <button id="downloadRecoveredBtn" class="secondary-btn">Download Recovered File</button>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot healthy"></i>Healthy</span>
+            <span><i class="dot encrypted"></i>Encrypted Backup</span>
+            <span><i class="dot compromised"></i>Compromised</span>
+            <span><i class="dot restored"></i>Recovered</span>
+          </div>
+        </article>
+
+        <article class="panel endpoint-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Client Endpoint</p>
+              <h2>Working File</h2>
+            </div>
+          </div>
+          <div class="endpoint-actions">
+            <button id="accessFileBtn" class="secondary-btn">Open Current Working File</button>
+          </div>
+          <div id="endpointCard" class="endpoint-card"></div>
+        </article>
+      </section>
+
+      <section class="workspace-grid mid-grid">
+        <article class="panel crypto-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Cryptographic Evidence</p>
+              <h2>Encryption and Hash Details</h2>
+            </div>
+          </div>
+          <div id="cryptoDetails" class="crypto-details"></div>
+        </article>
+
+        <article class="panel timeline-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Recovery Lifecycle</p>
+              <h2>Process Timeline</h2>
+            </div>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </article>
+      </section>
+
+      <section class="panel version-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Secure Cloud Vault</p>
+            <h2>Encrypted Backup Versions</h2>
+          </div>
+        </div>
+        <div id="versionTable" class="version-table"></div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Operational Evidence</p>
+            <h2>Event Log</h2>
+          </div>
+        </div>
+        <div id="eventLog" class="event-log"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

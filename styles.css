@@ -1,0 +1,630 @@
+:root {
+  --bg: #f4efe8;
+  --panel: rgba(255, 251, 245, 0.8);
+  --panel-border: rgba(101, 77, 52, 0.16);
+  --text: #25180d;
+  --muted: #685444;
+  --accent: #0c8f73;
+  --accent-deep: #066956;
+  --danger: #ca4a32;
+  --danger-soft: #ffe0d8;
+  --gold: #d8a646;
+  --ink: #17303a;
+  --shadow: 0 18px 40px rgba(62, 41, 18, 0.12);
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI Variable Text", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(216, 166, 70, 0.22), transparent 28%),
+    radial-gradient(circle at 85% 15%, rgba(12, 143, 115, 0.22), transparent 22%),
+    linear-gradient(135deg, #f7f1e8 0%, #f1e8db 48%, #efe4d8 100%);
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1400px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 0 36px;
+}
+
+.hero,
+.panel {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.eyebrow,
+.panel-kicker {
+  margin: 0 0 8px;
+  color: var(--accent-deep);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Bahnschrift", "Segoe UI Semibold", sans-serif;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 3vw, 3.9rem);
+  line-height: 1.04;
+  max-width: 12ch;
+}
+
+h2 {
+  font-size: 1.45rem;
+}
+
+.hero-text,
+.panel-note,
+.stat-label {
+  color: var(--muted);
+}
+
+.hero-text {
+  max-width: 62ch;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  margin: 18px 0 24px;
+}
+
+.hero-actions,
+.control-actions,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn,
+.danger-btn,
+.file-picker {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.danger-btn:hover,
+.file-picker:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), #15a889);
+  color: white;
+  box-shadow: 0 12px 28px rgba(12, 143, 115, 0.26);
+}
+
+.secondary-btn,
+.file-picker {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  border: 1px solid rgba(23, 48, 58, 0.12);
+}
+
+.danger-btn {
+  background: linear-gradient(135deg, #d76145, var(--danger));
+  color: white;
+  box-shadow: 0 12px 28px rgba(202, 74, 50, 0.22);
+}
+
+.file-picker {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hero-visual {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+}
+
+.vault-graphic {
+  width: min(320px, 74vw);
+  aspect-ratio: 1;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.6), transparent 24%),
+    linear-gradient(145deg, rgba(23, 48, 58, 0.12), rgba(12, 143, 115, 0.18));
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.vault-door,
+.vault-ring,
+.vault-lock {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.vault-door {
+  inset: 13%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(219, 231, 227, 0.88));
+  border: 1px solid rgba(23, 48, 58, 0.12);
+}
+
+.vault-ring {
+  inset: 28%;
+  border: 14px solid rgba(12, 143, 115, 0.22);
+}
+
+.vault-lock {
+  inset: 42%;
+  background: radial-gradient(circle, var(--gold), #fff7e3);
+  box-shadow: 0 0 24px rgba(216, 166, 70, 0.55);
+}
+
+.hero-badges span,
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(23, 48, 58, 0.08);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.dashboard {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.panel {
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stats-grid,
+.workspace-grid,
+.architecture-flow {
+  display: grid;
+  gap: 18px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.top-grid {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+
+.mid-grid {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+.stat-card {
+  min-height: 154px;
+}
+
+.stat-value {
+  font: 700 clamp(1.55rem, 2vw, 2.35rem) "Bahnschrift", "Segoe UI Semibold", sans-serif;
+  margin: 18px 0 8px;
+}
+
+.architecture-flow {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.flow-card,
+.data-box,
+.version-group,
+.empty-state,
+.preview-box {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(23, 48, 58, 0.08);
+}
+
+.flow-card {
+  min-height: 178px;
+  padding: 16px;
+}
+
+.flow-card.active {
+  outline: 2px solid rgba(12, 143, 115, 0.35);
+  transform: translateY(-2px);
+}
+
+.flow-step {
+  font: 700 2rem "Bahnschrift", "Segoe UI Semibold", sans-serif;
+  color: rgba(23, 48, 58, 0.16);
+}
+
+.flow-card h3 {
+  margin: 10px 0 8px;
+  font-size: 1.02rem;
+}
+
+.flow-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.flow-chip {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(12, 143, 115, 0.12);
+  color: var(--accent-deep);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.input-group {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.input-group span {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.input-group input {
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(23, 48, 58, 0.12);
+  padding: 0 14px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--ink);
+}
+
+.legend {
+  margin-top: 18px;
+}
+
+.dot {
+  width: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.healthy { background: var(--accent); }
+.dot.encrypted { background: var(--ink); }
+.dot.compromised { background: var(--danger); }
+.dot.restored { background: var(--gold); }
+
+.endpoint-card,
+.crypto-details {
+  display: grid;
+  gap: 14px;
+}
+
+.endpoint-actions {
+  margin-bottom: 14px;
+}
+
+.endpoint-top,
+.version-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: start;
+}
+
+.endpoint-top p,
+.version-head p,
+.empty-state p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.data-grid,
+.crypto-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.data-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.crypto-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.data-box {
+  padding: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.data-box span,
+.preview-box span {
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.data-box strong,
+.preview-box pre,
+.version-row span:last-child {
+  font-family: "Consolas", "Courier New", monospace;
+  word-break: break-all;
+}
+
+.preview-box {
+  padding: 14px;
+}
+
+.blocked-preview {
+  border-color: rgba(202, 74, 50, 0.22);
+  background: rgba(255, 238, 233, 0.88);
+}
+
+.preview-box pre {
+  margin: 10px 0 0;
+  white-space: pre-wrap;
+  color: var(--ink);
+  max-height: 200px;
+  overflow: auto;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.empty-state {
+  padding: 22px;
+}
+
+.access-banner {
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(23, 48, 58, 0.08);
+}
+
+.access-banner.available {
+  background: rgba(12, 143, 115, 0.1);
+  border-color: rgba(12, 143, 115, 0.2);
+}
+
+.access-banner.blocked {
+  background: rgba(202, 74, 50, 0.12);
+  border-color: rgba(202, 74, 50, 0.2);
+}
+
+.access-banner strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.access-banner p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.empty-state h3 {
+  margin-bottom: 8px;
+}
+
+.timeline {
+  display: grid;
+  gap: 12px;
+}
+
+.timeline-step {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  align-items: start;
+  opacity: 0.5;
+}
+
+.timeline-step.active,
+.timeline-step.done {
+  opacity: 1;
+}
+
+.timeline-index {
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 700 1rem "Bahnschrift", "Segoe UI Semibold", sans-serif;
+  background: rgba(23, 48, 58, 0.08);
+}
+
+.timeline-step.active .timeline-index {
+  background: rgba(12, 143, 115, 0.16);
+  color: var(--accent-deep);
+}
+
+.timeline-step.done .timeline-index {
+  background: rgba(216, 166, 70, 0.2);
+  color: #8a6312;
+}
+
+.timeline-step p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.version-table,
+.event-log {
+  display: grid;
+  gap: 14px;
+}
+
+.version-group {
+  padding: 16px;
+}
+
+.version-badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.version-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.version-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 10px;
+  font-size: 0.92rem;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(23, 48, 58, 0.04);
+  color: var(--ink);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badge.healthy { background: rgba(12, 143, 115, 0.12); color: var(--accent-deep); }
+.badge.encrypted { background: rgba(23, 48, 58, 0.1); color: var(--ink); }
+.badge.compromised { background: var(--danger-soft); color: #8e2f1d; }
+.badge.restored { background: rgba(216, 166, 70, 0.18); color: #8a6312; }
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(23, 48, 58, 0.06);
+}
+
+.log-time {
+  font: 700 0.88rem "Bahnschrift", "Segoe UI Semibold", sans-serif;
+  color: var(--accent-deep);
+}
+
+.log-entry p {
+  margin: 0;
+  color: var(--ink);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 1180px) {
+  .hero,
+  .stats-grid,
+  .top-grid,
+  .mid-grid,
+  .architecture-flow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100vw - 20px, 100%);
+    padding-top: 12px;
+  }
+
+  .hero,
+  .panel {
+    padding: 16px;
+    border-radius: 24px;
+  }
+
+  .data-grid,
+  .crypto-grid,
+  .version-row,
+  .log-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .wide,
+  .full {
+    grid-column: auto;
+  }
+
+  .endpoint-top,
+  .version-head {
+    flex-direction: column;
+  }
+}
